@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물레 공방 · 이번 주 빈자리</title>
+<meta name="description" content="물레 4대, 한 타임 4명. 이번 주 수업 빈자리를 확인하세요.">
+<meta name="theme-color" content="#b5643a">
+<meta property="og:title" content="물레 공방 · 이번 주 빈자리">
+<meta property="og:description" content="물레 4대, 한 타임 4명. 이번 주 수업 빈자리를 확인하세요.">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="물레 공방">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Customer page: only the studio view from the admin page. Edit CONFIG in the script to update seats, name and contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcfbf8,#16110e);--ink:light-dark(#2b1e16,#f2e9e0);--muted:light-dark(#6d5b4e,#b6a596);
+--clay:light-dark(#b5643a,#cf8256);--clay2:light-dark(#8e4726,#a9603a);--slip:light-dark(#f1e8dc,#241c17);
+--line:light-dark(#ddd0c0,#3b3028);--cobalt:light-dark(#1d4fa0,#86abef);--cob-bg:light-dark(#e6eefb,#1a2438);
+--card:light-dark(#ffffff,#1d1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--slip)}
+nav b{font-size:17px}
+.tabs{display:flex;gap:6px}
+.tabs a{padding:10px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical;width:100%}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+button{font:inherit;font-weight:500;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--clay);border-color:var(--clay);color:#fff}
+button.pri:hover{background:var(--clay2)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:18px}
+.status .big{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.status .msg{font-size:20px;font-weight:500}
+.free{color:var(--cobalt)}
+.full{color:var(--clay2)}
+.scene{margin:16px auto 0;max-width:880px;border-radius:14px;overflow:hidden;background:#9c7653;box-shadow:0 0 0 4px var(--slip)}
+.scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.seats{max-width:880px;margin:10px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seat{text-align:center;padding:10px 6px;border-radius:12px;background:var(--slip);font-size:14px}
+.seat b{display:block;font-size:16px}
+.seat.open{background:var(--cob-bg);color:var(--cobalt)}
+.week{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.week .h{font-weight:700;text-align:center;padding:6px 0}
+.week .t{font-size:14px;color:var(--muted);align-self:center;white-space:nowrap;padding-right:4px}
+.cell{display:grid;gap:4px;justify-items:center;padding:12px 6px;border-radius:12px;background:var(--card);border:1px solid var(--line);min-height:44px;font-size:14px}
+.cell.sel{border:2px solid var(--ink)}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--clay)}
+.dots i.o{background:transparent;border:2px solid var(--cobalt)}
+.prog{max-width:880px;margin:10px auto 0;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog div{height:100%;width:0;background:var(--cobalt)}
+.brand{background:var(--clay);color:#fff;padding:14px max(4vw,16px);padding-top:max(14px,env(safe-area-inset-top))}
+.bi{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.bi b{font-size:20px}
+.bi span{font-size:14px;opacity:.9}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.card{background:var(--slip);border-radius:16px;padding:18px 20px}
+.card h2{font-size:19px;margin:0 0 8px}
+.card p{margin:4px 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--clay);color:#fff;text-decoration:none;font-weight:700}
+.cta a.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+footer{padding:24px max(4vw,16px) max(24px,env(safe-area-inset-bottom));color:var(--muted);font-size:14px;text-align:center}
+.note{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="brand"><div class="wrap bi"><b id="b-name">물레 공방</b><span id="b-upd"></span></div></header>
+<main id="studio" class="band"><div class="wrap">
+  <div class="top">
+    <h1 id="s-title">물레 앞 풍경</h1>
+    <div class="ctl">
+      <label class="f">요일<select id="sel-day"></select></label>
+      <label class="f">시간<select id="sel-time"></select></label>
+    </div>
+  </div>
+  <div class="status"><span class="big" id="s-big">0/4</span><span class="msg" id="s-msg"></span></div>
+  <div class="scene" id="scene"></div>
+  <div class="seats" id="seats"></div>
+  <h2 style="margin-top:28px">이번 주 빈자리</h2>
+  <div class="week" id="week"></div>
+  <p class="note">칸을 누르면 그 시간 수강생들이 공방으로 들어와요.</p>
+  <div class="info">
+    <div class="card"><h2>수업 시간</h2><p>일 · 월 · 화 · 수</p><p>오전 10–1시 · 오후 2–5시 · 저녁 7–10시</p><p>물레 4대, 한 타임 최대 4명</p></div>
+    <div class="card" id="contact" hidden><h2>예약 문의</h2><p>빈자리가 있는 시간을 알려 주세요.</p><div class="cta" id="cta"></div></div>
+  </div>
+</div></main>
+<footer><span id="f-name">물레 공방</span> · 빈자리는 공방 사정에 따라 바뀔 수 있어요.</footer>
+<script>
+{
+/* 빈자리·공방 정보는 schedule.json에서 읽어요. 아래는 그 파일을 못 읽을 때만 쓰는 기본값이에요. */
+const CONFIG={name:'물레 공방',updated:'',instagram:'',phone:'',schedule:{sun:[4,3,2],mon:[0,0,2],tue:[4,0,0],wed:[2,0,4]}};
+const DEFAULT=CONFIG.schedule;
+const DAYS=[['sun','일'],['mon','월'],['tue','화'],['wed','수']];
+const TIMES=[['am','오전','10–1시'],['pm','오후','2–5시'],['ev','저녁','7–10시']];
+const SEATMAP=[[],[0],[0,3],[0,1,2],[0,1,2,3]];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayName=k=>(DAYS.find(d=>d[0]===k)||['',''])[1];
+const timeName=k=>(TIMES.find(t=>t[0]===k)||['',''])[1];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let sched=JSON.parse(JSON.stringify(DEFAULT));
+let cur={day:'sun',time:'am'};
+const count=(d,t)=>Math.max(0,Math.min(4,+((sched[d]||[])[TIMES.findIndex(x=>x[0]===t)])||0));
+/* ---------- pixel studio, seen from above ---------- */
+const W=384,H=240,cv=document.createElement('canvas'),sc=document.createElement('canvas');sc.width=W;sc.height=H;cv.width=W*2;cv.height=H*2;
+cv.setAttribute('role','img');cv.setAttribute('aria-label','위에서 내려다본 공방. 네모난 작업대 위 물레 네 대와 수강생');
+$('scene').appendChild(cv);
+const g=sc.getContext('2d'),out=cv.getContext('2d');
+function blit(){const w=Math.max(W,Math.round(cv.clientWidth*(window.devicePixelRatio||1)));
+  if(cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W)}
+  out.imageSmoothingEnabled=false;out.drawImage(sc,0,0,cv.width,cv.height)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+/* table centre x, table top y; wheel sits in the lower part, the seat just below */
+const ST=[[130,44],[254,44],[130,130],[254,130]].map(([x,y])=>({x,y,wx:x,wy:y+34,sx:x,sy:y+64}));
+const AISLE=192,DOOR=[192,252],SPEED=250;
+const PAL=[{s:'#f1c7a1',h:'#3b2618',c:'#3f6fb0',st:0},{s:'#c98f69',h:'#1d1a1a',c:'#c4553d',st:1},{s:'#f5d2b0',h:'#8a5a2e',c:'#e0a43a',st:2},{s:'#a86d4a',h:'#2b2b33',c:'#6b8f73',st:1},{s:'#efc29c',h:'#5e3b22',c:'#8a5fb0',st:0},{s:'#d7a07a',h:'#151515',c:'#e07a8f',st:2}];
+const px=(x,y,w,h,c,k=g)=>{k.fillStyle=c;k.fillRect(Math.round(x),Math.round(y),w,h)};
+const oval=(cx,cy,rx,ry,c,k=g)=>{k.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));k.fillRect(Math.round(cx)-w,Math.round(cy)+dy,w*2+1,1)}};
+const disc=(cx,cy,r,c,k=g)=>oval(cx,cy,r,r,c,k);
+const limb=(x1,y1,x2,y2,r,c)=>{const n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/1.5));for(let k=0;k<=n;k++)disc(x1+(x2-x1)*k/n,y1+(y2-y1)*k/n,r,c)};
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+{
+  const b=bg.getContext('2d');const f=(x,y,w,h,c)=>px(x,y,w,h,c,b);
+  f(0,0,W,H,'#dfe1e3');
+  for(let y=32;y<H;y+=16)for(let x=8;x<W;x+=16)if(((x-8)/16+(y-32)/16)%2)f(x,y,16,16,'#d3d7da');
+  for(let y=32;y<H;y+=16)f(0,y,W,1,'#c6cbcf');for(let x=8;x<W;x+=16)f(x,32,1,H,'#c6cbcf');
+  f(86,36,212,190,'#a84c36');f(89,39,206,184,'#d8744f');f(95,45,194,172,'#cf6a47');
+  for(let x=92;x<294;x+=8){f(x,40,3,2,'#f2d3a8');f(x,220,3,2,'#f2d3a8')}
+  b.globalAlpha=.2;f(58,32,48,60,'#fff6dc');f(278,32,48,60,'#fff6dc');b.globalAlpha=1;
+  f(0,0,W,28,'#f3e4cf');for(let x=0;x<W;x+=24)f(x,0,1,28,'#eadac2');
+  f(0,28,W,4,'#9c7653');f(0,0,8,H,'#9c7653');f(W-8,0,8,H,'#9c7653');f(0,H-8,W,8,'#9c7653');
+  [58,278].forEach(x=>{f(x,5,48,19,'#7c5a3e');f(x+2,7,44,15,'#bfe3f2');f(x+4,9,14,4,'#e8f6fb');f(x+23,7,2,15,'#7c5a3e');f(x+2,14,44,1,'#7c5a3e')});
+  f(128,20,128,4,'#7c5a3e');f(128,24,128,1,'#5e4330');let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let x=132;x<250;x+=12){const hh=5+Math.floor(r()*9),w=6+Math.floor(r()*4),c=['#c96a43','#e8d6bd','#3f6fb0','#a8774f','#f0b84a'][Math.floor(r()*5)];
+    f(x,20-hh,w,hh,c);f(x,20-hh,w,1,'rgba(255,255,255,.35)');f(x+w-1,20-hh,1,hh,'rgba(0,0,0,.15)')}
+  f(170,H-8,44,8,'#dfe1e3');f(174,H-20,36,10,'#8c6a48');f(176,H-18,32,6,'#a5845f');
+  [[24,48],[W-34,48],[24,H-40]].forEach(([x,y])=>{f(x-6,y+6,13,10,'#b5643a');f(x-6,y+6,13,2,'#d27c50');
+    disc(x,y,9,'#3f7a32',b);disc(x-4,y-3,5,'#5a9a45',b);disc(x+4,y-1,4,'#6fb055',b);disc(x-1,y-6,3,'#86c46a',b)});
+  f(14,100,30,72,'#8f6844');f(16,102,26,68,'#a87b52');
+  for(let y=106;y<160;y+=17){f(18,y,22,13,'#8d9198');f(19,y+1,20,3,'#b8bcc2');f(27,y+5,4,4,'#6d727b')}
+  f(W-44,92,32,92,'#8f6844');f(W-42,94,28,88,'#a87b52');
+  for(let y=96;y<176;y+=16){f(W-42,y+13,28,2,'#6f4f33');for(let x=W-40;x<W-16;x+=8){const c=r()>.5?'#e8d6bd':'#c96a43';disc(x+3,y+8,3,c,b);f(x+1,y+6,2,1,'rgba(255,255,255,.4)')}}
+}
+function table(t){const {x,y}=t;
+  px(x-28,y-2,56,58,'#5e4330');px(x-27,y-1,54,52,'#b88a5e');px(x-25,y+1,50,48,'#c99c6d');
+  for(let k=y+9;k<y+49;k+=10)px(x-25,k,50,1,'#b88a5e');
+  px(x-27,y+51,54,4,'#7c5a3e');
+  disc(x-16,y+10,6,'#2f5d8a');disc(x-16,y+10,5,'#7fb1e0');px(x-18,y+8,2,1,'#d4ecfa');
+  px(x+9,y+5,11,7,'#f0c64a');px(x+9,y+5,11,2,'#f7dd7f');px(x+14,y+15,2,10,'#5d4030');px(x+18,y+14,2,10,'#8d9198');
+}
+function wheel(t,i,busy,tt){const {wx:x,wy:y}=t;
+  disc(x+1,y+2,16,'rgba(40,20,10,.22)');disc(x,y,16,'#4f545c');disc(x,y,14,'#8d939c');disc(x,y,12,'#a9aeb6');
+  disc(x,y,9,'#c3c8cf');disc(x,y,8,'#b3b8bf');
+  const a=busy&&!RM.matches?tt*9:.8;
+  for(const o of [0,2.09,4.19])disc(x+Math.cos(a+o)*6,y+Math.sin(a+o)*6,1,'#e6e9ed');
+  if(clay[i]>0){const r=3+Math.round(clay[i]*4);disc(x,y,r,'#b5643a');if(r>4)disc(x,y,r-3,'#8e4726');disc(x-r/2,y-r/2,1,'#e9a271')}
+  px(x+18,y+10,6,4,'#3c3f45');
+}
+let ppl=[],pend=[],seatP=[null,null,null,null],clay=[0,0,0,0],drops=[],vis=0,last=performance.now();
+function setOcc(on){
+  const now=performance.now();let k=0;
+  ppl=ppl.filter(p=>!(p.st==='walk'&&now<p.start));
+  for(const p of ppl){if(p.st==='leave')continue;
+    if(RM.matches){p.st='gone';continue}
+    p.st='leave';p.path=[[AISLE,p.y],DOOR];p.start=now+k++*60}
+  ppl=ppl.filter(p=>p.st!=='gone');
+  seatP=[null,null,null,null];
+  pend=on.map(i=>{const t=ST[i];return {i,pal:PAL[vis++%PAL.length],x:DOOR[0],y:DOOR[1],vy:-1,path:[[AISLE,t.sy],[t.sx,t.sy]],st:'walk'}});
+  if(RM.matches){pend.forEach(p=>{p.x=ST[p.i].sx;p.y=ST[p.i].sy;p.path=[];p.st='sit';p.start=now;seatP[p.i]=p;ppl.push(p)});pend=[]}
+}
+function step(dt,now){
+  if(pend.length&&!ppl.some(p=>p.st==='leave')){pend.forEach((p,k)=>{p.start=now+40+k*100;seatP[p.i]=p;ppl.push(p)});pend=[]}
+  for(const p of ppl){if(now<p.start||p.st==='sit')continue;
+    const tg=p.path[0];if(!tg){p.st=p.st==='walk'?'sit':'gone';continue}
+    const dx=tg[0]-p.x,dy=tg[1]-p.y,d=Math.hypot(dx,dy),sp=SPEED*dt;if(Math.abs(dy)>.1)p.vy=dy;
+    if(d<=sp){p.x=tg[0];p.y=tg[1];p.path.shift()}else{p.x+=dx/d*sp;p.y+=dy/d*sp}}
+  ppl=ppl.filter(p=>p.st!=='gone');
+  for(let i=0;i<4;i++){const p=seatP[i],busy=p&&p.st==='sit';
+    clay[i]=busy?Math.min(1,clay[i]+dt/10):p?0:Math.max(0,clay[i]-dt*2);
+    if(busy&&!RM.matches&&Math.random()<dt*2.5){const a=Math.random()*6.28,t=ST[i];drops.push({x:t.wx+Math.cos(a)*7,y:t.wy+Math.sin(a)*7,vx:Math.cos(a)*22,vy:Math.sin(a)*22,l:.45})}}
+  drops=drops.filter(d=>(d.l-=dt)>0);drops.forEach(d=>{d.x+=d.vx*dt;d.y+=d.vy*dt});
+}
+function person(p,tt){
+  const x=Math.round(p.x),y=Math.round(p.y),c=p.pal,sit=p.st==='sit',st=sit?0:Math.floor(tt*20)%2,face=p.st==='leave'&&p.vy>0;
+  oval(x,y+5,15,7,'rgba(50,30,15,.18)');
+  if(!sit){px(x-8,y+5+(st?-4:2),5,7,'#3a3340');px(x+3,y+5+(st?2:-4),5,7,'#3a3340')}
+  oval(x,y+3,12,7,c.c);oval(x,y+1,10,3,'rgba(255,255,255,.18)');
+  if(sit){const b=RM.matches?0:Math.round(Math.sin(tt*5)*2);
+    limb(x-10,y,x-12,y-12,2,c.c);limb(x-12,y-12,x-9,y-21+b,2,c.s);disc(x-9,y-23+b,3,c.s);
+    limb(x+10,y,x+12,y-12,2,c.c);limb(x+12,y-12,x+9,y-21-b,2,c.s);disc(x+9,y-23-b,3,c.s)}
+  else{disc(x-13,y+2+(st?2:-2),3,c.s);disc(x+13,y+2+(st?-2:2),3,c.s)}
+  disc(x,y-1,9,c.h);
+  if(face){oval(x,y+2,7,5,c.s);px(x-4,y+1,2,3,'#2b1e16');px(x+3,y+1,2,3,'#2b1e16');px(x-6,y+4,2,1,'#e8958a');px(x+5,y+4,2,1,'#e8958a');px(x-1,y+5,3,1,'#9a5444')}
+  else{if(c.st===0)disc(x,y+1,4,'rgba(0,0,0,.22)'),disc(x,y,3,c.h);
+    if(c.st===1)limb(x,y+6,x+1,y+12,2,c.h);
+    if(c.st===2)px(x,y-9,1,8,'rgba(0,0,0,.2)');
+    disc(x-4,y-5,2,'rgba(255,255,255,.18)')}
+}
+function drawScene(now){
+  const tt=now/1000,moving=pend.length||ppl.some(q=>q.st!=='sit');if(moving)drawScene.s=now;const ra=Math.min(1,(now-(drawScene.s||0))/500);g.drawImage(bg,0,0);
+  ST.forEach((t,i)=>{const p=seatP[i],busy=p&&p.st==='sit';
+    disc(t.sx,t.sy+3,9,'#6e4528');disc(t.sx,t.sy+2,8,'#a8774f');
+    table(t);wheel(t,i,busy,tt);
+    if(!p&&!moving){g.globalAlpha=ra;for(let a=0;a<6.28;a+=.393)px(t.sx+Math.cos(a)*12,t.sy+2+Math.sin(a)*12,2,2,'#1d4fa0');g.globalAlpha=1}});
+  drops.forEach(d=>px(d.x,d.y,2,2,'#9c5a36'));
+  for(const p of [...ppl].sort((a,b)=>a.y-b.y))if(now>=p.start)person(p,tt);
+}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;step(dt,now);drawScene(now);blit();requestAnimationFrame(loop)}
+
+const avail=d=>TIMES.filter(t=>count(d,t[0])>0).map(t=>t[0]);
+function paint(){
+  const days=DAYS.filter(d=>avail(d[0]).length);
+  if(days.length&&!days.some(d=>d[0]===cur.day))cur.day=days[0][0];
+  const ts=avail(cur.day);if(ts.length&&!ts.includes(cur.time))cur.time=ts[0];
+  $('sel-day').innerHTML=days.map(d=>`<option value="${d[0]}">${d[1]}요일</option>`).join('');
+  $('sel-time').innerHTML=TIMES.filter(t=>ts.includes(t[0])).map(t=>`<option value="${t[0]}">${t[1]} ${t[2]}</option>`).join('');
+  const n=count(cur.day,cur.time),on=SEATMAP[n],free=4-n;
+  const key=cur.day+cur.time+n;if(paint.k!==key){paint.k=key;setOcc(on)}
+  const tm=TIMES.find(t=>t[0]===cur.time);
+  $('s-title').textContent=`${dayName(cur.day)}요일 ${tm[1]} ${tm[2]}, 물레 앞 풍경`;
+  $('s-big').textContent=`${n}/4`;
+  const m=$('s-msg');m.className='msg '+(free?'free':'full');
+  m.textContent=n===0?'아직 아무도 없어요 · 4자리 모두 비어 있어요':free?`${n}명이 빚는 중 · ${free}자리 남았어요`:'4명이 빚는 중 · 만석이에요';
+  $('seats').innerHTML=[0,1,2,3].map(i=>on.includes(i)?`<div class="seat"><b>물레 ${i+1}</b>수업 중</div>`:`<div class="seat open"><b>물레 ${i+1}</b>빈자리</div>`).join('');
+  $('week').innerHTML='<div></div>'+DAYS.map(d=>`<div class="h">${d[1]}</div>`).join('')+TIMES.map(t=>`<div class="t">${t[1]}<br>${t[2]}</div>`+DAYS.map(d=>{
+    const c=count(d[0],t[0]),f=4-c;
+    if(!c)return '<div></div>';
+    return `<button class="cell${d[0]===cur.day&&t[0]===cur.time?' sel':''}" data-d="${d[0]}" data-t="${t[0]}" aria-label="${d[1]}요일 ${t[1]} ${c}명"><span class="dots">${[0,1,2,3].map(k=>`<i class="${k<c?'':'o'}"></i>`).join('')}</span><span class="${f?'free':'full'}">${f?(c?f+'자리 남음':'전부 비어 있음'):'만석'}</span></button>`}).join('')).join('');
+  $('sel-day').value=cur.day;$('sel-time').value=cur.time;
+}
+$('sel-day').onchange=e=>{cur.day=e.target.value;paint()};
+$('sel-time').onchange=e=>{cur.time=e.target.value;paint()};
+$('week').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;cur={day:b.dataset.d,time:b.dataset.t};paint()};
+
+/* ---------- customer page start ---------- */
+const KEYS={'일':'sun','월':'mon','화':'tue','수':'wed'},TK={'오전':0,'오후':1,'저녁':2};
+function applyData(j){
+  if(!j||typeof j!=='object')return;
+  if(typeof j['공방 이름']==='string'&&j['공방 이름'].trim())CONFIG.name=j['공방 이름'].trim();
+  if(typeof j['기준 날짜']==='string')CONFIG.updated=j['기준 날짜'];
+  if(typeof j['인스타그램']==='string')CONFIG.instagram=j['인스타그램'];
+  if(typeof j['전화번호']==='string')CONFIG.phone=j['전화번호'];
+  const s=j['수강 인원'];
+  if(s&&typeof s==='object'){const out={sun:[0,0,0],mon:[0,0,0],tue:[0,0,0],wed:[0,0,0]};
+    for(const [dk,v] of Object.entries(s)){const d=KEYS[dk];if(!d||!v||typeof v!=='object')continue;
+      for(const [tk,n] of Object.entries(v)){const i=TK[tk];if(i===undefined)continue;out[d][i]=Math.max(0,Math.min(4,Math.round(+n)||0))}}
+    sched=out}
+}
+function applyInfo(){
+  $('b-name').textContent=CONFIG.name;$('f-name').textContent=CONFIG.name;
+  document.title=CONFIG.name+' · 이번 주 빈자리';
+  const [y,mo,d]=String(CONFIG.updated).split('-').map(Number);$('b-upd').textContent=mo&&d?`${mo}월 ${d}일 기준 빈자리`:'';
+  const links=[];const ig=String(CONFIG.instagram||'').replace(/^@/,'').trim();
+  if(/^[A-Za-z0-9._]+$/.test(ig))links.push(`<a href="https://ig.me/m/${ig}">인스타그램 DM</a><a class="alt" href="https://instagram.com/${ig}">@${esc(ig)}</a>`);
+  const ph=String(CONFIG.phone||'').trim();
+  if(/^[0-9+\-\s]+$/.test(ph)&&ph.replace(/\D/g,'').length>=8)links.push(`<a class="alt" href="tel:${ph.replace(/[^0-9+]/g,'')}">전화 ${esc(ph)}</a>`);
+  $('cta').innerHTML=links.join('');$('contact').hidden=!links.length;
+}
+const wk={0:'sun',1:'mon',2:'tue',3:'wed'}[new Date().getDay()];
+if(wk)cur.day=wk;
+applyInfo();paint();
+requestAnimationFrame(loop);
+fetch('schedule.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;applyData(j);applyInfo();paint()}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
