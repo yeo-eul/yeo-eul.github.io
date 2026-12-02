@@ -145,8 +145,8 @@ const bg=document.createElement('canvas');bg.width=W;bg.height=H;
   f(0,0,W,H,'#dfe1e3');
   for(let y=32;y<H;y+=16)for(let x=8;x<W;x+=16)if(((x-8)/16+(y-32)/16)%2)f(x,y,16,16,'#d3d7da');
   for(let y=32;y<H;y+=16)f(0,y,W,1,'#c6cbcf');for(let x=8;x<W;x+=16)f(x,32,1,H,'#c6cbcf');
-  f(86,36,212,190,'#a84c36');f(89,39,206,184,'#d8744f');f(95,45,194,172,'#cf6a47');
-  for(let x=92;x<294;x+=8){f(x,40,3,2,'#f2d3a8');f(x,220,3,2,'#f2d3a8')}
+  f(86,36,212,190,'#e2c77e');f(89,39,206,184,'#fbefbf');f(95,45,194,172,'#f8e7a6');
+  for(let x=92;x<294;x+=8){f(x,40,3,2,'#fffaf0');f(x,220,3,2,'#fffaf0')}
   b.globalAlpha=.2;f(58,32,48,60,'#fff6dc');f(278,32,48,60,'#fff6dc');b.globalAlpha=1;
   f(0,0,W,28,'#f3e4cf');for(let x=0;x<W;x+=24)f(x,0,1,28,'#eadac2');
   f(0,28,W,4,'#9c7653');f(0,0,8,H,'#9c7653');f(W-8,0,8,H,'#9c7653');f(0,H-8,W,8,'#9c7653');
