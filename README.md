@@ -60,5 +60,7 @@
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | 홈 화면 앱 설정과 아이콘 |
 
 ## 사이트 연결 정보
-- 사이트는 Netlify에 올라가 있고, 이 저장소의 `main` 브랜치가 바뀌면 자동으로 다시 배포돼요.
+- 사이트 주소: https://k1218sanghyun.github.io/yeoeul-studio/
+- GitHub Pages로 올라가 있어요 (Settings → Pages, `main` 브랜치 `/ (root)`). 이 저장소의 `main`이 바뀌면 1~2분 안에 자동으로 다시 배포돼요.
+- 배포가 잘 됐는지는 저장소 위쪽 **Actions** 탭에서 초록 체크로 확인할 수 있어요.
 - 다른 사람에게 관리를 부탁할 때는 저장소의 **Settings → Collaborators**에서 그 사람의 GitHub 아이디를 초대하면 돼요. 사장님 비밀번호는 알려 주지 마세요.
