@@ -290,7 +290,7 @@ function applyInfo(){
   document.title=CONFIG.name+' · 물레 정규 수업';
   const [y,mo,d]=String(CONFIG.updated).split('-').map(Number);$('b-upd').textContent=mo&&d?`${mo}월 ${d}일 기준 빈자리`:'';
   const links=[];const ig=String(CONFIG.instagram||'').replace(/^@/,'').trim();
-  if(/^[A-Za-z0-9._]+$/.test(ig))links.push(`<a href="https://ig.me/m/${ig}">인스타그램 DM</a><a class="alt" href="https://instagram.com/${ig}">@${esc(ig)}</a>`);
+  if(/^[A-Za-z0-9._]+$/.test(ig))links.push(`<a href="https://instagram.com/${ig}">인스타그램 @${esc(ig)}</a>`);
   const ph=String(CONFIG.phone||'').trim();
   if(/^[0-9+\-\s]+$/.test(ph)&&ph.replace(/\D/g,'').length>=8)links.push(`<a class="alt" href="tel:${ph.replace(/[^0-9+]/g,'')}">전화 ${esc(ph)}</a>`);
   $('cta').innerHTML=links.join('');$('contact').hidden=!links.length;
