@@ -71,8 +71,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dots{display:flex;gap:4px}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--clay)}
 .dots i.o{background:transparent;border:2px solid var(--cobalt)}
-.prog{max-width:880px;margin:10px auto 0;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.prog div{height:100%;width:0;background:var(--cobalt)}
 .brand{background:var(--clay);color:#fff;padding:14px max(4vw,16px);padding-top:max(14px,env(safe-area-inset-top))}
 .bi{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
 .bi b{font-size:20px}
@@ -95,10 +93,6 @@ footer{padding:24px max(4vw,16px) max(24px,env(safe-area-inset-bottom));color:va
 <main id="studio" class="band"><div class="wrap">
   <div class="top">
     <h1 id="s-title">물레 앞 풍경</h1>
-    <div class="ctl">
-      <label class="f">요일<select id="sel-day"></select></label>
-      <label class="f">시간<select id="sel-time"></select></label>
-    </div>
   </div>
   <div class="status"><span class="big" id="s-big">0/4</span><span class="msg" id="s-msg"></span></div>
   <div class="scene" id="scene"></div>
@@ -239,8 +233,6 @@ function paint(){
   const days=DAYS.filter(d=>avail(d[0]).length);
   if(days.length&&!days.some(d=>d[0]===cur.day))cur.day=days[0][0];
   const ts=avail(cur.day);if(ts.length&&!ts.includes(cur.time))cur.time=ts[0];
-  $('sel-day').innerHTML=days.map(d=>`<option value="${d[0]}">${d[1]}요일</option>`).join('');
-  $('sel-time').innerHTML=TIMES.filter(t=>ts.includes(t[0])).map(t=>`<option value="${t[0]}">${t[1]} ${t[2]}</option>`).join('');
   const n=count(cur.day,cur.time),on=SEATMAP[n],free=4-n;
   const key=cur.day+cur.time+n;if(paint.k!==key){paint.k=key;setOcc(on)}
   const tm=TIMES.find(t=>t[0]===cur.time);
@@ -254,11 +246,8 @@ function paint(){
     const c=count(d[0],t[0]),f=4-c;
     if(!c)return '<div></div>';
     return `<button class="cell${d[0]===cur.day&&t[0]===cur.time?' sel':''}" data-d="${d[0]}" data-t="${t[0]}" aria-label="${d[1]}요일 ${t[1]} ${c}명"><span class="dots">${[0,1,2,3].map(k=>`<i class="${k<c?'':'o'}"></i>`).join('')}</span><span class="${f?'free':'full'}">${f?(c?f+'자리 남음':'전부 비어 있음'):'만석'}</span></button>`}).join('')).join('');
-  $('sel-day').value=cur.day;$('sel-time').value=cur.time;
 }
-$('sel-day').onchange=e=>{cur.day=e.target.value;paint()};
-$('sel-time').onchange=e=>{cur.time=e.target.value;paint()};
-$('week').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;cur={day:b.dataset.d,time:b.dataset.t};paint()};
+$('week').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;cur={day:b.dataset.d,time:b.dataset.t};paint();$('scene').scrollIntoView({behavior:'smooth',block:'center'})};
 $('opens').onclick=e=>{const b=e.target.closest('.op-c');if(!b)return;cur={day:b.dataset.d,time:b.dataset.t};paint();$('scene').scrollIntoView({behavior:'smooth',block:'center'})};
 
 /* ---------- customer page start ---------- */
