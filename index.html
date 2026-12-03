@@ -55,10 +55,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .full{color:var(--clay2)}
 .scene{margin:16px auto 0;max-width:880px;border-radius:14px;overflow:hidden;background:#9c7653;box-shadow:0 0 0 4px var(--slip)}
 .scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
-.seats{max-width:880px;margin:10px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.seat{text-align:center;padding:10px 6px;border-radius:12px;background:var(--slip);font-size:14px}
-.seat b{display:block;font-size:16px}
-.seat.open{background:var(--cob-bg);color:var(--cobalt)}
+.opens{max-width:880px;margin:16px auto 0}
+.opens h2{margin:0 0 8px}
+.opens .ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.op-c{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;background:var(--cob-bg);border:2px solid transparent;color:var(--ink);line-height:1.35}
+.op-c b{font-size:17px}
+.op-c span{font-size:14px;color:var(--muted)}
+.op-c em{font-style:normal;font-weight:700;color:var(--cobalt)}
+.op-c.sel{border-color:var(--cobalt)}
 .week{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 .week .h{font-weight:700;text-align:center;padding:6px 0}
 .week .t{font-size:14px;color:var(--muted);align-self:center;white-space:nowrap;padding-right:4px}
@@ -82,6 +86,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .cta a.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 footer{padding:24px max(4vw,16px) max(24px,env(safe-area-inset-bottom));color:var(--muted);font-size:14px;text-align:center}
 .note{font-size:14px;color:var(--muted)}
+@media(max-width:600px){h1{font-size:min(24px,6.4vw);word-break:keep-all}.week{gap:4px}.week .t{font-size:13px}.cell{padding:8px 2px;font-size:13px}.cell span{white-space:nowrap}.dots i{width:9px;height:9px}}
+@media(max-width:350px){h1{font-size:22px}.cell{font-size:11px}}
 </style>
 </head>
 <body>
@@ -96,8 +102,8 @@ footer{padding:24px max(4vw,16px) max(24px,env(safe-area-inset-bottom));color:va
   </div>
   <div class="status"><span class="big" id="s-big">0/4</span><span class="msg" id="s-msg"></span></div>
   <div class="scene" id="scene"></div>
-  <div class="seats" id="seats"></div>
-  <h2 style="margin-top:28px">이번 주 빈자리</h2>
+  <div class="opens" id="opens"></div>
+  <h2 style="margin-top:28px">이번 주 시간표</h2>
   <div class="week" id="week"></div>
   <p class="note">칸을 누르면 그 시간 수강생들이 공방으로 들어와요.</p>
   <div class="info">
@@ -242,7 +248,8 @@ function paint(){
   $('s-big').textContent=`${n}/4`;
   const m=$('s-msg');m.className='msg '+(free?'free':'full');
   m.textContent=n===0?'아직 아무도 없어요 · 4자리 모두 비어 있어요':free?`${n}명이 빚는 중 · ${free}자리 남았어요`:'4명이 빚는 중 · 만석이에요';
-  $('seats').innerHTML=[0,1,2,3].map(i=>on.includes(i)?`<div class="seat"><b>물레 ${i+1}</b>수업 중</div>`:`<div class="seat open"><b>물레 ${i+1}</b>빈자리</div>`).join('');
+  const op=DAYS.flatMap(d=>TIMES.map(t=>({d,t,c:count(d[0],t[0])}))).filter(o=>o.c>0&&o.c<4);
+  $('opens').innerHTML=op.length?`<h2>지금 시작할 수 있는 시간</h2><div class="ol">${op.map(o=>`<button type="button" class="op-c${o.d[0]===cur.day&&o.t[0]===cur.time?' sel':''}" data-d="${o.d[0]}" data-t="${o.t[0]}"><b>${o.d[1]}요일 ${o.t[1]}</b><span>${o.t[2]}</span><em>${4-o.c}자리 남음</em></button>`).join('')}</div>`:'<h2>지금은 모든 시간이 만석이에요</h2>';
   $('week').innerHTML='<div></div>'+DAYS.map(d=>`<div class="h">${d[1]}</div>`).join('')+TIMES.map(t=>`<div class="t">${t[1]}<br>${t[2]}</div>`+DAYS.map(d=>{
     const c=count(d[0],t[0]),f=4-c;
     if(!c)return '<div></div>';
@@ -252,6 +259,7 @@ function paint(){
 $('sel-day').onchange=e=>{cur.day=e.target.value;paint()};
 $('sel-time').onchange=e=>{cur.time=e.target.value;paint()};
 $('week').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;cur={day:b.dataset.d,time:b.dataset.t};paint()};
+$('opens').onclick=e=>{const b=e.target.closest('.op-c');if(!b)return;cur={day:b.dataset.d,time:b.dataset.t};paint();$('scene').scrollIntoView({behavior:'smooth',block:'center'})};
 
 /* ---------- customer page start ---------- */
 const KEYS={'일':'sun','월':'mon','화':'tue','수':'wed'},TK={'오전':0,'오후':1,'저녁':2};
