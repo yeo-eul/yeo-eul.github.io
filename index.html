@@ -285,10 +285,12 @@ function applyData(j){
       for(const [tk,n] of Object.entries(v)){const i=TK[tk];if(i===undefined)continue;out[d][i]=Math.max(0,Math.min(4,Math.round(+n)||0))}}
     sched=out}
 }
+const showToday=()=>{$('b-upd').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'long'}).format(new Date())};
+setInterval(showToday,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)showToday()});
 function applyInfo(){
   $('b-name').textContent=CONFIG.name;$('f-name').textContent=CONFIG.name;
   document.title=CONFIG.name+' · 물레 정규 수업';
-  const [y,mo,d]=String(CONFIG.updated).split('-').map(Number);$('b-upd').textContent=mo&&d?`${mo}월 ${d}일 기준 빈자리`:'';
+  showToday();
   const links=[];const ig=String(CONFIG.instagram||'').replace(/^@/,'').trim();
   if(/^[A-Za-z0-9._]+$/.test(ig))links.push(`<a href="https://instagram.com/${ig}">인스타그램 @${esc(ig)}</a>`);
   const ph=String(CONFIG.phone||'').trim();
