@@ -55,7 +55,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .full{color:var(--clay2)}
 .scene{margin:16px auto 0;max-width:880px;border-radius:14px;overflow:hidden;background:#9c7653;box-shadow:0 0 0 4px var(--slip)}
 .scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
-.opens{max-width:880px;margin:16px auto 0}
+.opens{margin:28px 0 0}
 .opens h2{margin:0 0 8px}
 .opens .ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .op-c{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;background:var(--cob-bg);border:2px solid transparent;color:var(--ink);line-height:1.35}
@@ -103,10 +103,10 @@ footer{padding:24px max(4vw,16px) max(24px,env(safe-area-inset-bottom));color:va
   </div>
   <div class="status"><span class="big" id="s-big">0/4</span><span class="msg" id="s-msg"></span></div>
   <div class="scene" id="scene"></div>
-  <div class="opens" id="opens"></div>
   <h2 style="margin-top:28px">이번 주 시간표</h2>
   <div class="week" id="week"></div>
   <p class="note">칸을 누르면 그 시간 수강생들이 공방으로 들어와요.</p>
+  <div class="opens" id="opens"></div>
   <div class="info">
     <div class="card" id="contact" hidden><h2>예약 문의</h2><p>빈자리가 있는 시간을 알려 주세요.</p><div class="cta" id="cta"></div></div>
   </div>
